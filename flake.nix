@@ -1,6 +1,6 @@
 
 {
-  description = "Fotufilm 1.19 for NixOS";
+  description = "Fotufilm 1.20 for NixOS";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -10,11 +10,11 @@
       pkgs = import nixpkgs { inherit system; };
 
       pname = "fotufilm-bin";
-      version = "1.19";
+      version = "1.20";
 
       src = pkgs.fetchurl {
         url = "https://github.com/DhaliwalX/fotufilm-engine/releases/download/v${version}/Fotufilm-Linux-x86_64.AppImage";
-        hash = "sha256-zLGUC71/esuqjWMnN1gO7VFViL/V4ixZXEm7VeW6eYI=";
+        hash = "sha256-MPj2CzNbD7QRL3DxK33OE7SXCnc0qQnw+6IDsTxI3ZE=";
       };
 
       contents = pkgs.appimageTools.extract {
