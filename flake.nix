@@ -57,6 +57,14 @@ extraInstallCommands = ''
     ls -la $out/bin
     exit 1
   fi
+
+  # Named after the application ID, so that desktops match the window to it.
+  install -Dm444 ${contents}/fotufilm.desktop \
+    $out/share/applications/com.muastudio.fotufilm.desktop
+  substituteInPlace $out/share/applications/com.muastudio.fotufilm.desktop \
+    --replace-fail "Exec=fotufilm " "Exec=$out/bin/fotufilm-bin "
+  install -Dm444 ${contents}/fotufilm.png \
+    $out/share/icons/hicolor/256x256/apps/fotufilm.png
 '';
 
 
